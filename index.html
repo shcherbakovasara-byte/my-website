@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сара — Портфолио | Дизайн и Иллюстрация</title>
+    <style>
+        :root {
+            --bg-color: #f8f9fa;
+            --card-bg: #ffffff;
+            --text-color: #1f2937;
+            --muted-text: #6b7280;
+            --accent-color: #e11d48;
+            --border-color: #e5e7eb;
+        }
+
+        [data-theme="warm"] {
+            --bg-color: #fdf6ec;
+            --card-bg: #fffbf5;
+            --text-color: #3d2c2e;
+            --muted-text: #7c686a;
+            --accent-color: #d97706;
+            --border-color: #eadbc8;
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --text-color: #f3f4f6;
+            --muted-text: #9ca3af;
+            --accent-color: #fb7185;
+            --border-color: #2e2e2e;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: var(--accent-color);
+        }
+
+        .theme-btn {
+            background-color: var(--card-bg);
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .theme-btn:hover {
+            border-color: var(--accent-color);
+            transform: translateY(-1px);
+        }
+
+        .hero {
+            padding: 60px 0 40px;
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            color: var(--muted-text);
+            margin-bottom: 16px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            line-height: 1.2;
+            margin-bottom: 16px;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--muted-text);
+            max-width: 650px;
+        }
+
+        section {
+            margin: 40px 0;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h2::before {
+            content: "";
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background-color: var(--accent-color);
+            border-radius: 50%;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 22px;
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+
+        .card h3 {
+            font-size: 1.15rem;
+            margin-bottom: 8px;
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            color: var(--muted-text);
+        }
+
+        .art-placeholder {
+            width: 100%;
+            height: 160px;
+            border-radius: 8px;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        .art-1 { background: linear-gradient(135deg, #f43f5e, #fb923c); }
+        .art-2 { background: linear-gradient(135deg, #6366f1, #a855f7); }
+        .art-3 { background: linear-gradient(135deg, #10b981, #3b82f6); }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tag {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+
+        footer {
+            margin-top: 60px;
+            padding: 25px 0;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+            color: var(--muted-text);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 2rem; }
+            header { flex-direction: column; gap: 15px; align-items: flex-start; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <div class="logo">Sara<span>.art</span></div>
+            <button class="theme-btn" id="themeToggle">Сменить фон: Светлый</button>
+        </header>
+
+        <main>
+            <section class="hero">
+                <div class="badge">Бишкек, Кыргызстан • 16 лет</div>
+                <h1>Привет! Я Сара — будущий дизайнер</h1>
+                <p>
+                    Я увлекаюсь рисованием, иллюстрацией и визуальным искусством. 
+                    Сейчас активно готовлю своё творческое портфолио, чтобы поступить 
+                    в университет в Японии на факультет дизайна.
+                </p>
+            </section>
+
+            <section>
+                <h2>Мои работы и проекты</h2>
+                <div class="grid">
+                    <div class="card">
+                        <div class="art-placeholder art-1">Акварель и графика</div>
+                        <h3>Скетчи и иллюстрации</h3>
+                        <p>Серия авторских зарисовок с акцентом на работу с цветом, светом и композицией.</p>
+                    </div>
+                    <div class="card">
+                        <div class="art-placeholder art-2">Академический рисунок</div>
+                        <h3>Натюрморты и формы</h3>
+                        <p>Учебные работы по построению перспективы, объёма и светотени для вступительного портфолио.</p>
+                    </div>
+                    <div class="card">
+                        <div class="art-placeholder art-3">Концепт-дизайн</div>
+                        <h3>Персонажи и стилизация</h3>
+                        <p>Поиск собственного визуального стиля, вдохновлённого японской графикой и современным искусством.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2>Навыки и интересы</h2>
+                <div class="tags">
+                    <div class="tag">Рисование и живопись</div>
+                    <div class="tag">Композиция и цветоведение</div>
+                    <div class="tag">Скетчинг</div>
+                    <div class="tag">Дизайн-мышление</div>
+                    <div class="tag">Подготовка к вузу в Японии</div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>© 2026 Сара • Сделано для GitHub Pages</p>
+        </footer>
+    </div>
+
+    <script>
+        const themeBtn = document.getElementById('themeToggle');
+        const themes = [
+            { id: 'light', label: 'Сменить фон: Светлый' },
+            { id: 'warm', label: 'Сменить фон: Тёплый' },
+            { id: 'dark', label: 'Сменить фон: Тёмный' }
+        ];
+
+        let currentThemeIndex = 0;
+
+        themeBtn.addEventListener('click', () => {
+            currentThemeIndex = (currentThemeIndex + 1) % themes.length;
+            const selected = themes[currentThemeIndex];
+
+            if (selected.id === 'light') {
+                document.documentElement.removeAttribute('data-theme');
+            } else {
+                document.documentElement.setAttribute('data-theme', selected.id);
+            }
+
+            themeBtn.textContent = selected.label;
+        });
+    </script>
+
+</body>
+</html>
